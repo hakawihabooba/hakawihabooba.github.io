@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a preview: Karkadeh First, Then Troubles · Habooba’s Stories</title>
+<meta name="description" content="Read the first pages of Karkadeh First, Then Troubles, a bilingual English and Arabic picture book from Habooba’s Little Stories, for ages 2 to 4.">
+<meta property="og:title" content="Karkadeh First, Then Troubles: read a preview">
+<meta property="og:image" content="images/book/p1.jpg">
+<link rel="icon" href="images/habooba.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Nunito:wght@400;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f2a5c;color:#faf4e6;font-family:'Nunito',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:#e9c46a}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1100px;width:100%;margin:0 auto}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:#faf4e6;text-decoration:none}
+.brand span{font-family:'Amiri',serif;color:#e9c46a;font-size:20px;margin-left:8px}
+.back{font-weight:800;text-decoration:none}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px 28px}
+h1{margin:4px 0 0;font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);text-align:center}
+.sub{margin:0;color:#e6e0d2;text-align:center}
+.stage{position:relative;width:min(92vw,640px);aspect-ratio:1/1;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);background:#faf4e6;touch-action:pan-y}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.stage img.on{opacity:1}
+.end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:#faf4e6;color:#1f2a5c}
+.end.on{display:flex}
+.end h2{margin:0;font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,34px)}
+.end p{margin:0;font-size:18px;line-height:1.55;color:#4a4038;max-width:440px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;min-height:44px}
+.gold{background:#e9c46a;color:#1f2a5c}
+.navy{background:#1f2a5c;color:#faf4e6}
+.controls{display:flex;align-items:center;gap:18px}
+.controls button{width:52px;height:52px;border-radius:50%;border:2px solid #e9c46a;background:transparent;color:#faf4e6;font-size:24px;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.count{min-width:110px;text-align:center;font-weight:700}
+.note{margin:0;font-size:14px;color:#c9c3b6;text-align:center}
+@media (prefers-reduced-motion: reduce){.stage img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./">Habooba’s Stories<span lang="ar">حكاوي الحبوبة</span></a>
+<a class="back" href="./#books">← Back to the books</a>
+</header>
+<main>
+<h1>Karkadeh First, Then Troubles</h1>
+<p class="sub">Read a preview · English &amp; Arabic · Ages 2–4</p>
+<div class="stage" id="stage" aria-live="polite">
+<img src="images/book/p1.jpg" alt="Cover: Karkadeh First, Then Troubles, a Habooba’s Little Stories book" class="on">
+<img src="images/book/p2.jpg" alt="Page 1: Ibrahim and Kangaroo come to Habooba’s house today. Yusr is there too!" loading="lazy">
+<img src="images/book/p3.jpg" alt="Page 2: Habooba brings her shiny tray of karkadeh, with a little glass just for Ibrahim." loading="lazy">
+<img src="images/book/p4.jpg" alt="Page 3: Ibrahim builds a tall, tall tower. CRASH! It falls down." loading="lazy">
+<img src="images/book/p5.jpg" alt="Page 4: Habooba opens her arms. Ta’alu ya habibi. Karkadeh first, then troubles." loading="lazy">
+<img src="images/book/p6.jpg" alt="Page 5: Take a big breath. Count 1, 2, 3. Take a sip. Now the trouble looks small. They build the tower again, together." loading="lazy">
+<img src="images/book/p7.jpg" alt="Page 6: Where is Kangaroo? Kangaroo is lost! Ibrahim’s lip wobbles." loading="lazy">
+<div class="end" id="end">
+<h2>Will Ibrahim find Kangaroo?</h2>
+<p>Find out what happens next, and learn Habooba’s secret, in the full book.</p>
+<p style="font-weight:800;color:#8a5a12">Coming soon on Amazon</p>
+<a class="btn navy" href="https://www.youtube.com/@hakawihabooba?sub_confirmation=1">Subscribe to hear when it’s out</a>
+<a class="btn gold" href="./#books">See all the books</a>
+</div>
+</div>
+<div class="controls">
+<button id="prev" aria-label="Previous page">‹</button>
+<span class="count" id="count">Cover</span>
+<button id="next" aria-label="Next page">›</button>
+</div>
+<p class="note">Tap the arrows or swipe to turn the page.</p>
+</main>
+<script>
+(function(){
+var imgs=[].slice.call(document.querySelectorAll('.stage img')),end=document.getElementById('end'),
+prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),i=0,N=imgs.length;
+function show(n){i=Math.max(0,Math.min(N,n));
+imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});end.classList.toggle('on',i===N);
+prev.disabled=i===0;next.disabled=i===N;
+count.textContent=i===0?'Cover':(i===N?'The end of the preview':'Page '+i+' of '+(N-1));}
+prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+var x0=null,st=document.getElementById('stage');
+st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+show(0);})();
+</script>
+</body>
+</html>
